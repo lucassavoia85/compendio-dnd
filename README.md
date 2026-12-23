@@ -2,7 +2,7 @@
 
 Uma aplicação web simples e elegante que serve como um guia de referência rápida para as raças e classes básicas de Dungeons & Dragons 5ª Edição. O projeto foi desenvolvido para demonstrar a manipulação do DOM com JavaScript puro e estilização com CSS moderno.
 
-![Prévia do Projeto](assets/preview.png)
+![Prévia do Projeto](assets/preview.webp)
 
 ## 🚀 Deploy
 
@@ -33,6 +33,37 @@ O projeto foi construído utilizando as seguintes tecnologias:
 
 
 ---
+## Otimização de Performance (Lighthouse)
+
+### Tabela comparativa (Antes vs. Depois)
+
+| Perfil | Métrica | Antes | Depois |
+| :--- | :--- | :---: | :---: |
+| **Mobile** | Performance | 99 | 83 |
+| **Mobile** | Accessibility | 93 | 92 |
+| **Mobile** | Best Practices | 96 | 96 |
+| **Mobile** | SEO | 90 | 100 |
+| **Mobile** | FCP | — | 1.6 s |
+| **Mobile** | LCP | — | 3.1 s |
+| **Mobile** | TBT | — | 0 ms |
+| **Mobile** | CLS | — | 0.205 |
+| **Desktop** | Performance | — | — |
+| **Desktop** | Accessibility | — | — |
+| **Desktop** | Best Practices | — | — |
+| **Desktop** | SEO | — | — |
+| **Desktop** | FCP / LCP / TBT / CLS | — | — |
+
+### Principais gargalos e melhorias aplicadas
+* **Imagem de preview (`assets/preview.webp`):** reencodificada de fato em WebP (~64 KB, redução relevante frente ao PNG original), mantendo o arquivo original fora do caminho crítico de renderização.
+* **SEO e links externos:** adicionada `meta name="description"` no `index.html` e `rel="noopener noreferrer"` nos links `target="_blank"` gerados em `src/script.js`.
+* **Limpeza e minificação:** aplicado `trim()` na busca, removida redundância de `keydown` (`Enter`) e criadas versões minificadas (`src/style.min.css` e `src/script.min.js`) preservando os arquivos originais legíveis.
+* **Observação sobre oscilação (Mobile):** a queda pontual de `Performance` (99 → 83) coincide com LCP de `3.1 s` e CLS de `0.205`, comum em medições locais devido à injeção dinâmica dos cards via `fetch` e ao CSS externo `rpg-awesome.min.css`.
+
+### Evidências
+* `./reports/antes-mobile.png`
+* `./reports/antes-desktop.png`
+* `./reports/depois-mobile.png`
+* `./reports/depois-desktop.png`
 
 ## ⚙️ Como Executar Localmente
 

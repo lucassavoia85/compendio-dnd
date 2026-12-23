@@ -28,7 +28,7 @@ function displayCards(items) {
                 </div>
                 <p><strong>Tipo:</strong> ${item.tipo}</p>
                 <p>${item.descricao}</p>
-                <a href="${item.link}" target="_blank">Saiba mais</a>
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer">Saiba mais</a>
             `;
             container.appendChild(card);
         });
@@ -44,7 +44,7 @@ function displayCards(items) {
 
 // Função para iniciar a busca
 function iniciarBusca() {
-    const searchTerm = searchInput.value.toLowerCase();
+    const searchTerm = searchInput.value.trim().toLowerCase();
     if (searchTerm) {
         const filteredItems = allDndData.filter(item =>
             item.nome.toLowerCase().includes(searchTerm) ||
@@ -60,12 +60,7 @@ function iniciarBusca() {
 // Adiciona eventos para acionar a busca
 searchButton.addEventListener('click', iniciarBusca);
 searchInput.addEventListener('input', iniciarBusca); // Busca em tempo real enquanto digita
-searchInput.addEventListener('keydown', (event) => {
-    // Permite buscar pressionando a tecla Enter
-    if (event.key === 'Enter') {
-        iniciarBusca();
-    }
-});
+
 
 // Carrega os dados de um arquivo JSON externo
 async function carregarDados() {
