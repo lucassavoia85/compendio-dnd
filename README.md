@@ -65,10 +65,10 @@ O projeto foi construído utilizando as seguintes tecnologias:
 
 ### Evidências
 
-- `./reports/antes-mobile.png`
-- `./reports/antes-desktop.png`
-- `./reports/depois-mobile.png`
-- `./reports/depois-desktop.png`
+ `./reports/antes-mobile.png`
+ `./reports/antes-desktop.png`
+ `./reports/depois-mobile.png`
+ `./reports/depois-desktop.png`
 
 ## ⚙️ Como Executar Localmente
 
