@@ -121,7 +121,7 @@ main {
   overflow-y: scroll;
   max-width: 80rem;
   margin: 2rem auto 0;
-  height: calc(100vh - 10rem - 4rem);
+  min-height: calc(100vh - 10rem - 4rem);
 }
 .card-container {
   display: grid;

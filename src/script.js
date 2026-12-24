@@ -8,8 +8,12 @@ function displayCards(items) {
     mainContent.innerHTML = ''; // Limpa o conteúdo principal
 
     const createSection = (titulo, lista) => {
+        
         if (lista.length === 0) return;
 
+        const fragment = document.createDocumentFragment();
+
+        
         const sectionTitle = document.createElement('h2');
         sectionTitle.className = 'section-title';
         sectionTitle.textContent = titulo;
@@ -20,6 +24,7 @@ function displayCards(items) {
 
         lista.forEach(item => {
             const card = document.createElement('article');
+            
             card.className = 'card';
             card.innerHTML = `
                 <div class="card-header">
@@ -30,8 +35,9 @@ function displayCards(items) {
                 <p>${item.descricao}</p>
                 <a href="${item.link}" target="_blank" rel="noopener noreferrer">Saiba mais</a>
             `;
-            container.appendChild(card);
+            fragment.appendChild(card);
         });
+        container.appendChild(fragment);
         mainContent.appendChild(container);
     };
 
