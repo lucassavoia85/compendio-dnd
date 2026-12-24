@@ -6,8 +6,7 @@ Uma aplicação web simples e elegante que serve como um guia de referência rá
 
 ## 🚀 Deploy
 
-Você pode acessar a versão ao vivo do projeto aqui:
-**[Link para o Deploy no GitHub Pages]**
+Repositório estático; se houver publicação ativa no GitHub Pages, adicione o link aqui.
 
 ---
 
@@ -29,7 +28,7 @@ O projeto foi construído utilizando as seguintes tecnologias:
 - **CSS3**: Estilização completa, utilizando Flexbox, Grid Layout e Variáveis CSS para um design moderno e responsivo.
 - **JavaScript (ES6+)**: Manipulação dinâmica do DOM para gerar e filtrar o conteúdo dos cards sem a necessidade de frameworks.
 - **RPG Awesome**: Biblioteca de ícones temáticos para RPG.
-- **IA Gemini**: Analise e correção de código.
+- **IA Gemini**: Análise e correção de código.
 
 ---
 
@@ -58,17 +57,20 @@ O projeto foi construído utilizando as seguintes tecnologias:
 
 ### Principais gargalos e melhorias aplicadas
 
-- **Imagem de preview (`assets/preview.webp`):** reencodificada de fato em WebP (~64 KB, redução relevante frente ao PNG original), mantendo o arquivo original fora do caminho crítico de renderização.
-- **SEO e links externos:** adicionada `meta name="description"` no `index.html` e `rel="noopener noreferrer"` nos links `target="_blank"` gerados em `src/script.js`.
-- **Limpeza e minificação:** aplicado `trim()` na busca, removida redundância de `keydown` (`Enter`) e criadas versões minificadas (`src/style.min.css` e `src/script.min.js`) preservando os arquivos originais legíveis.
-- **Observação sobre oscilação (Mobile):** a queda pontual de `Performance` (99 → 83) coincide com LCP de `3.1 s` e CLS de `0.205`, comum em medições locais devido à injeção dinâmica dos cards via `fetch` e ao CSS externo `rpg-awesome.min.css`.
+- **Imagem de preview (`assets/preview.webp`):** reencodificada em WebP (~64 KB, redução relevante frente ao PNG original), fora do caminho crítico de renderização (não foi o fator determinante para LCP/CLS do conteúdo principal).
+- **HTML, SEO e links externos:** adicionadas `meta name="viewport"` e `meta name="description"` no `index.html`, `preconnect` para dependências externas, `defer` no script e `rel="noopener noreferrer"` nos links `target="_blank"` gerados em `src/script.js`.
+- **DOM, CSS e minificação:** aplicado `DocumentFragment` na montagem dos cards, `trim()` na busca, remoção de redundância de `keydown` (`Enter`), limpeza de caractere invisível e `min-height` no `src/style.css`, com regeneração de `src/style.min.css` e `src/script.min.js`.
+- **Observações de medição:** medições executadas localmente em janela anônima (`127.0.0.1:5500`), com ganhos em **SEO (90 → 100)** em Mobile e Desktop, **FCP Desktop (0.6 s → 0.5 s)** e **CLS Desktop (0.049 → 0.041)**. No Mobile, o `CLS` variou levemente de `0.031` para `0.033` (mantendo `Performance` em `98`), e no print `depois-desktop.png` a simulação do DevTools permanece em largura estreita.
 
 ### Evidências
 
-- `./reports/antes-mobile.png`
-- `./reports/antes-desktop.png`
-- `./reports/depois-mobile.png`
-- `./reports/depois-desktop.png`
+![Antes - Desktop](./reports/antes-desktop.jpg)
+
+![Antes - Mobile](./reports/antes-mobile.png)
+
+![Depois - Mobile](./reports/depois-mobile.png)
+
+![Depois - Desktop](./reports/depois-desktop.png)
 
 ## ⚙️ Como Executar Localmente
 
@@ -76,10 +78,10 @@ Este projeto foi desenvolvido para ser um projeto front-end estático, não há 
 
 1.  Clone este repositório:
     ```bash
-    git clone https://github.com/seu-usuario/seu-repositorio.git
+    git clone [https://github.com/lucassavoia85/compendio-dnd.git](https://github.com/lucassavoia85/compendio-dnd.git)
     ```
 2.  Navegue até a pasta do projeto.
-3.  Abra o arquivo `index.html` diretamente no seu navegador de preferência.
+3.  Abra o arquivo `index.html` em um servidor local (ex.: Live Server em `127.0.0.1:5500`) para que o `fetch('src/data.json')` funcione sem bloqueios de CORS.
 
 ---
 
@@ -89,3 +91,5 @@ Este projeto foi desenvolvido para ser um projeto front-end estático, não há 
 
 - Github: [@lucassavoia85](https://github.com/lucassavoia85)
 - LinkedIn: [@lucas-matheus-savoia-alves-a92a453aa](https://www.linkedin.com/in/lucas-matheus-savoia-alves-a92a453aa)
+```[cite: 2, 3, 4, 5]
+
